@@ -1,0 +1,19 @@
+node_modules/
+dist/
+src-tauri/target/
+.cargo/
+.DS_Store
+*.log
+
+# Compiled extension outputs & release artifacts
+vscode-extension/dist/
+vscode-extension/media/
+vscode-extension/*.vsix
+release-artifacts/
+
+# Large / private local datasets
+samples/code4art_video/
+samples/tb4_eval/
+samples/demo_multimodal_agent.jsonl
+samples/demo_multimodal_hf.parquet
+plan.md

@@ -1,0 +1,106 @@
+{
+  "name": "tracelens-viewer",
+  "displayName": "TraceLens — AI Trajectory & Giant JSON Viewer",
+  "description": "High-performance trajectory viewer, Dadroit JSON tree inspector, and live MCP co-browsing companion for Cursor AI Chat.",
+  "version": "0.1.0",
+  "publisher": "tracelens",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Data Science",
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "jsonl",
+    "trajectory",
+    "agent",
+    "mcp",
+    "parquet"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCustomEditor:tracelens.viewer",
+    "onCustomEditor:tracelens.jsonViewer"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "tracelens.viewer",
+        "displayName": "TraceLens Trajectory Viewer",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.jsonl" },
+          { "filenamePattern": "*.ndjson" },
+          { "filenamePattern": "*.parquet" },
+          { "filenamePattern": "*.pq" },
+          { "filenamePattern": "*.zst" },
+          { "filenamePattern": "*.zstd" }
+        ]
+      },
+      {
+        "viewType": "tracelens.jsonViewer",
+        "displayName": "TraceLens JSON & Trajectory Viewer",
+        "priority": "option",
+        "selector": [
+          { "filenamePattern": "*.json" }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "tracelens.openActiveFile",
+        "title": "TraceLens: Open Current File in TraceLens",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "tracelens.openFile",
+        "title": "TraceLens: Open Trajectory / JSON File..."
+      },
+      {
+        "command": "tracelens.openFolder",
+        "title": "TraceLens: Open Folder Workspace in TraceLens..."
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tracelens.openActiveFile",
+          "when": "resourceExtname =~ /\\.(json|jsonl|ndjson|parquet|pq|zst|zstd)$/i",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "tracelens.openActiveFile",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /\\.(json|jsonl|ndjson|parquet|pq|zst|zstd)$/i",
+          "group": "navigation"
+        },
+        {
+          "command": "tracelens.openFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "TraceLens Viewer",
+      "properties": {
+        "tracelens.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to tracelens-mcp binary (defaults to ~/.local/bin/tracelens-mcp or PATH)."
+        },
+        "tracelens.bridgePort": {
+          "type": "number",
+          "default": 21998,
+          "description": "Localhost HTTP port for Cursor MCP Live Focus & Navigate bridge."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TraceLens",
+  "version": "0.1.0",
+  "identifier": "com.tracelens.viewer",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "TraceLens",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 960,
+        "minHeight": 600,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "backgroundColor": "#FAF9F5",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["jsonl", "ndjson"],
+        "name": "JSON Lines File",
+        "description": "JSON Lines / NDJSON Dataset",
+        "role": "Viewer",
+        "mimeType": "application/x-ndjson"
+      },
+      {
+        "ext": ["json"],
+        "name": "JSON File",
+        "description": "JSON Dataset or Object",
+        "role": "Viewer",
+        "mimeType": "application/json"
+      },
+      {
+        "ext": ["parquet"],
+        "name": "Apache Parquet File",
+        "description": "Apache Parquet Columnar Dataset",
+        "role": "Viewer",
+        "mimeType": "application/vnd.apache.parquet"
+      },
+      {
+        "ext": ["zst"],
+        "name": "Zstandard Archive",
+        "description": "Zstandard Compressed JSON/JSONL Dataset",
+        "role": "Viewer",
+        "mimeType": "application/zstd"
+      }
+    ]
+  }
+}

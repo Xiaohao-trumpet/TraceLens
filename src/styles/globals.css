@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+:root {
+  --tl-chrome: #F2EFE9;
+  --tl-bg: #FAF9F5;
+  --tl-surface: #FFFFFF;
+  --tl-surface-subtle: #F4F1EA;
+  --tl-elevated: #EAE5DC;
+  --tl-input: #FFFFFF;
+  --tl-glass: rgba(250, 249, 245, 0.92);
+  --tl-border: rgba(31, 30, 29, 0.09);
+  --tl-border-strong: rgba(31, 30, 29, 0.16);
+  --tl-shadow: 0 1px 3px rgba(31, 30, 29, 0.05), 0 1px 2px rgba(31, 30, 29, 0.03);
+  --tl-glass-shadow:
+    0 20px 44px rgba(31, 30, 29, 0.16),
+    0 4px 12px rgba(31, 30, 29, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --tl-text: #3D3929;
+  --tl-text-bright: #1F1E1D;
+  --tl-text-secondary: #6F6B60;
+  --tl-muted: #9A9589;
+  --tl-accent: #D97757;
+  --tl-accent-fg: #FFFFFF;
+  --tl-role-user: #2E6B9E;
+  --tl-role-assistant: #D97757;
+  --tl-role-tool: #2D7D7D;
+  --tl-role-system: #736F65;
+  --tl-role-think: #B07219;
+  --tl-role-reminder: #A86420;
+  --tl-success: #2F7D55;
+  --tl-warning: #B07219;
+  --tl-danger: #C54646;
+  --tl-code-bg: #F3F0E8;
+  --tl-syn-key: #B03A2E;
+  --tl-syn-string: #2D7A4D;
+  --tl-syn-number: #B86B14;
+  --tl-syn-keyword: #8E44AD;
+  --tl-syn-comment: #9A9589;
+  --tl-syn-func: #2E6B9E;
+  --tl-syn-type: #B07219;
+  --tl-syn-literal: #2D7D7D;
+  --tl-scrollbar: rgba(61, 57, 41, 0.18);
+  --tl-scrollbar-hover: rgba(61, 57, 41, 0.34);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--tl-bg);
+  color: var(--tl-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--tl-accent) 24%, transparent);
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Darwin floating frosted-glass surface */
+.darwin-glass {
+  background: var(--tl-glass);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid var(--tl-border-strong);
+  box-shadow: var(--tl-glass-shadow);
+}
+
+.tl-card {
+  background-color: var(--tl-surface);
+  border: 1px solid var(--tl-border);
+  box-shadow: var(--tl-shadow);
+}
+
+.tl-card-subtle {
+  background-color: var(--tl-surface-subtle);
+  border: 1px solid var(--tl-border);
+}
+
+/* Subtle macOS-style scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tl-scrollbar);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tl-scrollbar-hover);
+}
+
+/* Markdown prose inside themed trajectory cards */
+.prose-dark {
+  color: var(--tl-text);
+  font-size: 14.5px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.prose-dark p {
+  margin: 0.45em 0;
+}
+
+.prose-dark p:first-child {
+  margin-top: 0;
+}
+
+.prose-dark p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-dark h1,
+.prose-dark h2,
+.prose-dark h3,
+.prose-dark h4 {
+  color: var(--tl-text-bright);
+  font-weight: 600;
+  margin: 0.9em 0 0.4em;
+  line-height: 1.32;
+}
+
+.prose-dark h1 {
+  font-size: 1.26em;
+  border-bottom: 1px solid var(--tl-border);
+  padding-bottom: 0.25em;
+}
+
+.prose-dark h2 {
+  font-size: 1.13em;
+}
+
+.prose-dark h3 {
+  font-size: 1.03em;
+}
+
+.prose-dark ul,
+.prose-dark ol {
+  margin: 0.4em 0;
+  padding-left: 1.45em;
+}
+
+.prose-dark ul {
+  list-style-type: disc;
+}
+
+.prose-dark ol {
+  list-style-type: decimal;
+}
+
+.prose-dark li {
+  margin: 0.22em 0;
+}
+
+.prose-dark blockquote {
+  margin: 0.55em 0;
+  padding: 0.45em 0.95em;
+  border-left: 3px solid var(--tl-accent);
+  background: color-mix(in srgb, var(--tl-accent) 8%, transparent);
+  color: var(--tl-text);
+  border-radius: 0 8px 8px 0;
+}
+
+.prose-dark code:not(pre code) {
+  font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  font-size: 0.87em;
+  background: var(--tl-code-bg);
+  color: var(--tl-syn-number);
+  padding: 0.14em 0.42em;
+  border-radius: 5px;
+  border: 1px solid var(--tl-border);
+}
+
+.prose-dark pre {
+  margin: 0.65em 0;
+  padding: 0.85em 1em;
+  background: var(--tl-code-bg);
+  border: 1px solid var(--tl-border);
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.56;
+}
+
+.prose-dark table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.65em 0;
+  font-size: 13px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.prose-dark th,
+.prose-dark td {
+  border: 1px solid var(--tl-border);
+  padding: 0.48em 0.72em;
+  text-align: left;
+}
+
+.prose-dark th {
+  background: var(--tl-surface-subtle);
+  font-weight: 600;
+  color: var(--tl-text-bright);
+}
+
+.prose-dark tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--tl-surface-subtle) 50%, transparent);
+}
+
+.prose-dark a {
+  color: var(--tl-role-user);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-dark hr {
+  border: none;
+  border-top: 1px solid var(--tl-border);
+  margin: 0.85em 0;
+}
+
+/* Theme-aware highlight.js syntax tokens */
+.hljs {
+  color: var(--tl-text);
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--tl-syn-comment);
+  font-style: italic;
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula {
+  color: var(--tl-syn-keyword);
+}
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst {
+  color: var(--tl-syn-key);
+}
+.hljs-literal {
+  color: var(--tl-syn-literal);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: var(--tl-syn-string);
+}
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number {
+  color: var(--tl-syn-number);
+}
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title {
+  color: var(--tl-syn-func);
+}
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: var(--tl-syn-type);
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-strong {
+  font-weight: bold;
+}

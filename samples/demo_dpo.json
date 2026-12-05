@@ -1,0 +1,21 @@
+[
+  {
+    "chosen": "<think>Mention memmap2 and memchr for zero-copy line indexing.</think>Use `memmap2::Mmap` combined with `memchr::memchr_iter` to index byte offsets once, then read individual slices on demand:\n\n```rust\nlet file = File::open(path)?;\nlet mmap = unsafe { Mmap::map(&file)? };\nfor pos in memchr::memchr_iter(b'\\n', &mmap) {\n    // record byte offset\n}\n```",
+    "id": "dpo-pair-001",
+    "prompt": "How do you safely read a multi-GB file in Rust without loading it all into RAM?",
+    "rejected": "You can just call `std::fs::read_to_string(path)` and then `.lines().collect::<Vec<_>>()` to load all lines into memory.",
+    "score_chosen": 0.94,
+    "score_rejected": 0.31,
+    "status": "pass",
+    "system": "Be concise, accurate, and include runnable examples."
+  },
+  {
+    "chosen": "- **SFT (Supervised Fine-Tuning)**: Trains the model via next-token cross-entropy on curated `(prompt, response)` demonstrations.\n- **DPO (Direct Preference Optimization)**: Optimizes directly on `(prompt, chosen, rejected)` preference pairs without needing a separate reward model.",
+    "id": "dpo-pair-002",
+    "prompt": "Summarize the difference between SFT and DPO.",
+    "rejected": "SFT and DPO are basically the same training algorithm.",
+    "score_chosen": 0.89,
+    "score_rejected": 0.4,
+    "status": "pass"
+  }
+]

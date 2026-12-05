@@ -1,0 +1,60 @@
+name: Release TraceLens
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies and run tests
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npm test
+          cargo test --manifest-path src-tauri/Cargo.toml --lib
+
+      - name: Build Tauri macOS bundle
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          includeUpdaterJson: false
+
+      - name: Build tracelens-mcp binary and Cursor/VS Code extension
+        run: |
+          cargo build --manifest-path src-tauri/Cargo.toml --release --bin tracelens-mcp
+          mkdir -p release-artifacts
+          tar -czf release-artifacts/tracelens-mcp-aarch64-apple-darwin.tar.gz -C src-tauri/target/release tracelens-mcp
+          npm run build:vscode
+          ./node_modules/.bin/esbuild vscode-extension/src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=vscode-extension/dist/extension.js
+          python3 vscode-extension/package-vsix.py
+          cp vscode-extension/*.vsix release-artifacts/
+
+      - name: Upload release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-artifacts/*
+            src-tauri/target/release/bundle/dmg/*.dmg
+            src-tauri/target/release/bundle/macos/*.app.tar.gz
